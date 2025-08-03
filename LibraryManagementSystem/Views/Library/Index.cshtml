@@ -1,0 +1,53 @@
+﻿@model LibraryManagementSystem.Controllers.LibraryViewModel
+
+
+@{
+    ViewData["Title"] = "Library";
+}
+
+<h2>Add a New Book</h2>
+<form asp-action="AddBook" method="post">
+    <div>
+        <label>Title:</label>
+        <input type="text" name="title" required />
+    </div>
+    <div>
+        <label>ISBN:</label>
+        <input type="text" name="isbn" required />
+    </div>
+    <div>
+        <label>Author:</label>
+        <select name="authorId" required>
+            @foreach (var author in Model.Authors)
+            {
+                <option value="@author.Id">@author.Name</option>
+            }
+        </select>
+    </div>
+    <button type="submit">Add Book</button>
+</form>
+
+<hr />
+
+<h2>Library Book List</h2>
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>ISBN</th>
+            <th>Author</th>
+            <th>Borrowed?</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model.Books)
+        {
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.ISBN</td>
+                <td>@book.Author?.Name</td>
+                <td>@(book.IsBorrowed ? "Yes" : "No")</td>
+            </tr>
+        }
+    </tbody>
+</table>
